@@ -688,3 +688,8 @@ section {
         margin-top: 15px;
     }
 }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
