@@ -57,6 +57,32 @@
     });
 })();
 
+// ===== Magnetic buttons =====
+(function () {
+    if (window.matchMedia('(hover: none)').matches) return;
+
+    const strength = 0.3;
+    const buttons = document.querySelectorAll('.primary-btn, .secondary-btn, .resume-btn');
+
+    buttons.forEach(function (btn) {
+        btn.addEventListener('mouseenter', function () {
+            btn.classList.add('magnet-active');
+        });
+
+        btn.addEventListener('mousemove', function (e) {
+            const rect = btn.getBoundingClientRect();
+            const x = (e.clientX - (rect.left + rect.width / 2)) * strength;
+            const y = (e.clientY - (rect.top + rect.height / 2)) * strength;
+            btn.style.transform = 'translate(' + x + 'px, ' + (y - 3) + 'px)';
+        });
+
+        btn.addEventListener('mouseleave', function () {
+            btn.classList.remove('magnet-active');
+            btn.style.transform = '';
+        });
+    });
+})();
+
 const roles = [
     "Aspiring Software Developer",
     "AI & ML Enthusiast",
