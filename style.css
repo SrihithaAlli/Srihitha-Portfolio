@@ -853,3 +853,46 @@ html {
 [data-theme="dark"] .navbar-toggler {
     border-color: var(--latte);
 }
+
+/* ===== CURSOR GLOW ===== */
+
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 380px;
+    height: 380px;
+    margin: -190px 0 0 -190px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    background: radial-gradient(
+        circle,
+        rgba(22, 131, 107, 0.20) 0%,
+        rgba(22, 131, 107, 0.08) 40%,
+        rgba(22, 131, 107, 0) 70%
+    );
+    transition: opacity 0.4s ease;
+    will-change: transform;
+}
+
+.cursor-glow.active {
+    opacity: 1;
+}
+
+[data-theme="dark"] .cursor-glow {
+    background: radial-gradient(
+        circle,
+        rgba(63, 191, 159, 0.18) 0%,
+        rgba(63, 191, 159, 0.07) 40%,
+        rgba(63, 191, 159, 0) 70%
+    );
+}
+
+/* Hide on touch screens and for reduced-motion users */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .cursor-glow {
+        display: none;
+    }
+}

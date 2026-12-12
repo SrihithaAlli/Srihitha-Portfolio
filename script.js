@@ -75,3 +75,36 @@ function typeEffect() {
 }
 
 document.addEventListener("DOMContentLoaded", typeEffect);
+
+// ===== Cursor glow =====
+(function () {
+    if (window.matchMedia('(hover: none)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    document.body.appendChild(glow);
+
+    let mouseX = 0, mouseY = 0;
+    let glowX = 0, glowY = 0;
+
+    document.addEventListener('mousemove', function (e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        glow.classList.add('active');
+    });
+
+    document.addEventListener('mouseleave', function () {
+        glow.classList.remove('active');
+    });
+
+    function animate() {
+        glowX += (mouseX - glowX) * 0.12;
+        glowY += (mouseY - glowY) * 0.12;
+        glow.style.transform = 'translate(' + glowX + 'px, ' + glowY + 'px)';
+        requestAnimationFrame(animate);
+    }
+    animate();
+})();
