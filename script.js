@@ -1,3 +1,54 @@
+// ===== Cursor dot & ring =====
+(function () {
+    if (window.matchMedia('(hover: none)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    dot.className = 'cursor-dot';
+    ring.className = 'cursor-ring';
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', function (e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.transform = 'translate(' + mouseX + 'px, ' + mouseY + 'px)';
+        dot.classList.add('active');
+        ring.classList.add('active');
+    });
+
+    document.addEventListener('mouseleave', function () {
+        dot.classList.remove('active');
+        ring.classList.remove('active');
+    });
+
+    document.addEventListener('mouseover', function (e) {
+        if (e.target.closest('a, button, .btn')) {
+            ring.classList.add('hover');
+        }
+    });
+
+    document.addEventListener('mouseout', function (e) {
+        if (e.target.closest('a, button, .btn')) {
+            ring.classList.remove('hover');
+        }
+    });
+
+    function animate() {
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
+        ring.style.transform = 'translate(' + ringX + 'px, ' + ringY + 'px)';
+        requestAnimationFrame(animate);
+    }
+    animate();
+})();
+
 // ===== Light / Dark mode toggle =====
 (function () {
     const root = document.documentElement;
@@ -76,35 +127,3 @@ function typeEffect() {
 
 document.addEventListener("DOMContentLoaded", typeEffect);
 
-// ===== Cursor glow =====
-(function () {
-    if (window.matchMedia('(hover: none)').matches ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return;
-    }
-
-    const glow = document.createElement('div');
-    glow.className = 'cursor-glow';
-    document.body.appendChild(glow);
-
-    let mouseX = 0, mouseY = 0;
-    let glowX = 0, glowY = 0;
-
-    document.addEventListener('mousemove', function (e) {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        glow.classList.add('active');
-    });
-
-    document.addEventListener('mouseleave', function () {
-        glow.classList.remove('active');
-    });
-
-    function animate() {
-        glowX += (mouseX - glowX) * 0.12;
-        glowY += (mouseY - glowY) * 0.12;
-        glow.style.transform = 'translate(' + glowX + 'px, ' + glowY + 'px)';
-        requestAnimationFrame(animate);
-    }
-    animate();
-})();
