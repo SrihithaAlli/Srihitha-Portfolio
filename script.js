@@ -31,6 +31,51 @@
     }
 })();
 
+// ===== Magnetic buttons + cursor trail =====
+(function () {
+    const touch = window.matchMedia('(hover: none)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (touch || reduced) {
+        console.log('Cursor effects are off (touch screen or reduced motion).');
+        return;
+    }
+
+    // ---- Magnetic buttons ----
+    const strength = 0.3;
+    const buttons = document.querySelectorAll('.primary-btn, .secondary-btn, .resume-btn');
+
+    buttons.forEach(function (btn) {
+        btn.addEventListener('mousemove', function (e) {
+            const rect = btn.getBoundingClientRect();
+            const x = (e.clientX - (rect.left + rect.width / 2)) * strength;
+            const y = (e.clientY - (rect.top + rect.height / 2)) * strength;
+            btn.style.transform = 'translate(' + x + 'px, ' + (y - 3) + 'px)';
+        });
+
+        btn.addEventListener('mouseleave', function () {
+            btn.style.transform = '';
+        });
+    });
+
+    // ---- Soft trail ----
+    let lastTime = 0;
+
+    document.addEventListener('mousemove', function (e) {
+        const now = Date.now();
+        if (now - lastTime < 35) return;
+        lastTime = now;
+
+        const dot = document.createElement('div');
+        dot.className = 'trail-dot';
+        dot.style.transform = 'translate(' + e.clientX + 'px, ' + e.clientY + 'px)';
+        document.body.appendChild(dot);
+
+        setTimeout(function () {
+            dot.remove();
+        }, 700);
+    });
+})();
 
 const roles = [
     "Aspiring Software Developer",

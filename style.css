@@ -854,3 +854,40 @@ html {
     border-color: var(--latte);
 }
 
+/* ===== CURSOR TRAIL ===== */
+
+.trail-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background-color: var(--chocolate);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+    animation: trailFade 0.7s ease-out forwards;
+}
+
+@keyframes trailFade {
+    to {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+}
+
+/* ===== MAGNETIC BUTTONS ===== */
+
+.primary-btn,
+.secondary-btn,
+.resume-btn {
+    will-change: transform;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .trail-dot {
+        display: none;
+    }
+}
