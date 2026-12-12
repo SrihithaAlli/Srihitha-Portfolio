@@ -939,3 +939,33 @@ html {
     box-shadow: 0 0 25px rgba(63, 191, 159, 0.30),
                 0 10px 30px rgba(63, 191, 159, 0.15);
 }
+
+/* ===== OPEN TO WORK BADGE ===== */
+
+.open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    margin-top: 10px;
+    border-radius: 25px;
+    border: 1px solid var(--latte);
+    background-color: var(--white);
+    color: var(--espresso);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.open-badge .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--chocolate);
+    animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(22, 131, 107, 0.5); }
+    70%  { box-shadow: 0 0 0 8px rgba(22, 131, 107, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(22, 131, 107, 0); }
+}
