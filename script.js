@@ -57,6 +57,24 @@
     });
 })();
 
+// ===== Back to top =====
+(function () {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 400) {
+            btn.classList.add('show');
+        } else {
+            btn.classList.remove('show');
+        }
+    });
+
+    btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+})();
+
 // ===== Magnetic buttons =====
 (function () {
     if (window.matchMedia('(hover: none)').matches) return;
