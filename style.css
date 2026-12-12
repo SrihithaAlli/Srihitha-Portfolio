@@ -979,3 +979,9 @@ html {
 [data-theme="dark"] .back-to-top {
     color: #0E1714;
 }
+
+/* ===== ACTIVE MENU UNDERLINE ===== */
+
+.nav-link.active::after {
+    width: 100%;
+}

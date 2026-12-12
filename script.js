@@ -75,6 +75,37 @@
     });
 })();
 
+// ===== Active menu highlight =====
+(function () {
+    const links = document.querySelectorAll('.navbar-nav .nav-link[href^="#"]');
+    const sections = Array.from(links)
+        .map(function (l) { return document.querySelector(l.getAttribute('href')); })
+        .filter(Boolean);
+
+    if (!sections.length) return;
+
+    function update() {
+        const y = window.scrollY + 120;
+        let current = sections[0];
+
+        sections.forEach(function (s) {
+            if (s.offsetTop <= y) current = s;
+        });
+
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
+            current = sections[sections.length - 1];
+        }
+
+        links.forEach(function (l) {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + current.id);
+        });
+    }
+
+    window.addEventListener('scroll', update);
+    window.addEventListener('load', update);
+    update();
+})();
+
 // ===== Magnetic buttons =====
 (function () {
     if (window.matchMedia('(hover: none)').matches) return;
