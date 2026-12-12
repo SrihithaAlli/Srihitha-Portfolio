@@ -754,3 +754,34 @@ html {
         font-size: 14px;
     }
 }
+
+/* =========================================
+   NUMBERED EXPERIENCE PROJECTS
+========================================= */
+
+.exp-project {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--latte);
+}
+
+.exp-project h4 {
+    color: var(--espresso);
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.exp-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background-color: var(--chocolate);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+}
