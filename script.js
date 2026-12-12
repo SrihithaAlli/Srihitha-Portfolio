@@ -1,3 +1,34 @@
+// ===== Light / Dark mode toggle =====
+(function () {
+    const root = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+
+    function applyTheme(theme) {
+        if (theme === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+        } else {
+            root.removeAttribute('data-theme');
+        }
+        if (btn) {
+            btn.innerHTML = theme === 'dark'
+                ? '<i class="bi bi-sun-fill"></i>'
+                : '<i class="bi bi-moon-fill"></i>';
+        }
+    }
+
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+
+    if (btn) {
+        btn.addEventListener('click', function () {
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+    }
+})();
+
 
 const roles = [
     "Aspiring Software Developer",

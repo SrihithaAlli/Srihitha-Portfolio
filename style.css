@@ -785,3 +785,71 @@ html {
     font-size: 14px;
     font-weight: 600;
 }
+
+/* ===== LIGHT / DARK TOGGLE ===== */
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    color: var(--espresso);
+    font-size: 1.2rem;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(20deg);
+}
+
+[data-theme="dark"] {
+    --beige: #14211D;
+    --cream: #0E1714;
+    --white: #1A2A25;
+    --latte: #3A4A42;
+    --text: #D3E0DA;
+    --chocolate: #3FBF9F;
+    --espresso: #8FE3CB;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .hero-section {
+    background: linear-gradient(135deg, #0E1714, #14211D, #102620);
+}
+
+[data-theme="dark"] .hero-greeting {
+    background-color: rgba(63, 191, 159, 0.15);
+    color: var(--espresso);
+}
+
+[data-theme="dark"] .hero-section h2 {
+    color: var(--chocolate);
+}
+
+[data-theme="dark"] .profile-image-wrapper {
+    border-color: var(--latte);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .nav-link:hover {
+    color: var(--chocolate) !important;
+}
+
+[data-theme="dark"] .primary-btn,
+[data-theme="dark"] .resume-btn {
+    color: #0E1714 !important;
+}
+
+[data-theme="dark"] .primary-btn:hover,
+[data-theme="dark"] .resume-btn:hover {
+    background-color: var(--espresso) !important;
+    border-color: var(--espresso) !important;
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+[data-theme="dark"] .navbar-toggler {
+    border-color: var(--latte);
+}
