@@ -1060,3 +1060,220 @@ html {
         font-size: 16px;
     }
 }
+
+
+/* =================================
+   TWILIGHT ATMOSPHERE CONTROL
+================================= */
+
+.twilight-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 15px;
+    border: 1px solid #e4d9ff;
+    border-radius: 30px;
+
+    background: #f7f3ff;
+    color: #7851c9;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.twilight-btn:hover {
+    background: #eee5ff;
+    border-color: #a78bfa;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(137, 100, 223, 0.15);
+}
+
+.twilight-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    transition: transform 0.5s ease;
+}
+
+.twilight-btn:hover .twilight-icon {
+    transform: rotate(25deg) scale(1.15);
+}
+
+/* Active state */
+
+.twilight-btn.is-active {
+    background: #251d38;
+    color: #d7c5ff;
+    border-color: #5b4684;
+}
+
+.twilight-btn.is-active:hover {
+    background: #34264d;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.twilight-btn.is-active .twilight-icon {
+    color: #c4a6ff;
+    transform: rotate(180deg);
+}
+
+/* Mobile navigation */
+
+@media (max-width: 991px) {
+    .twilight-btn {
+        margin: 10px 0;
+    }
+}
+
+/* =================================
+   TWILIGHT MODE - DARK THEME
+================================= */
+
+body.twilight-mode {
+    background-color: #100e18;
+    color: #f3efff;
+    transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* Navigation */
+
+body.twilight-mode .navbar {
+    background: rgba(16, 14, 24, 0.94);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+}
+
+body.twilight-mode .navbar-brand {
+    color: #f5f0ff;
+}
+
+body.twilight-mode .nav-link {
+    color: #c8bfdc;
+}
+
+body.twilight-mode .nav-link:hover,
+body.twilight-mode .nav-link.active {
+    color: #b99aff;
+}
+
+/* Main sections */
+
+body.twilight-mode section {
+    background-color: #100e18;
+    transition: background-color 0.6s ease;
+}
+
+body.twilight-mode .hero-section {
+    background: linear-gradient(
+        120deg,
+        #100e18 55%,
+        #211735 100%
+    );
+}
+
+/* Headings */
+
+body.twilight-mode h1,
+body.twilight-mode h2,
+body.twilight-mode h3,
+body.twilight-mode h4,
+body.twilight-mode h5,
+body.twilight-mode h6 {
+    color: #f4efff;
+}
+
+body.twilight-mode h1 span,
+body.twilight-mode h2 span {
+    color: #b99aff;
+}
+
+/* Paragraphs and descriptions */
+
+body.twilight-mode p,
+body.twilight-mode .hero-description {
+    color: #c2b9d3;
+}
+
+/* Cards */
+
+body.twilight-mode .card,
+body.twilight-mode .project-card,
+body.twilight-mode .skill-card,
+body.twilight-mode .experience-card,
+body.twilight-mode .certificate-card {
+    background: #211b30;
+    color: #f4efff;
+    border-color: #382b4d;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Links and icons */
+
+body.twilight-mode a:not(.btn) {
+    transition: color 0.3s ease;
+}
+
+body.twilight-mode .social-links a {
+    color: #c4b5fd;
+}
+
+/* Secondary buttons */
+
+body.twilight-mode .secondary-btn {
+    color: #c4a6ff;
+    border-color: #a78bfa;
+}
+
+body.twilight-mode .secondary-btn:hover {
+    background: #8964df;
+    color: #ffffff;
+}
+
+/* Lists and skill badges */
+
+body.twilight-mode li,
+body.twilight-mode .badge {
+    color: #e0d6f2;
+}
+
+/* Footer */
+
+body.twilight-mode footer {
+    background: #171321;
+    color: #d7cbea;
+    border-color: #382b4d;
+}
+
+/* Smooth theme transition */
+
+body,
+.navbar,
+.navbar-brand,
+.nav-link,
+.hero-section,
+.card,
+.project-card,
+.skill-card,
+.experience-card,
+.certificate-card,
+h1, h2, h3, h4, h5, h6,
+p {
+    transition: background-color 0.6s ease,
+                color 0.45s ease,
+                border-color 0.45s ease,
+                box-shadow 0.45s ease;
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    body * {
+        transition-duration: 0.01ms !important;
+    }
+}
